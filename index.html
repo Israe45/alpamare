@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alpamare - Parc Aquatique</title>
+  <style>
+    :root {
+      --bleu: #007BFF;
+      --jaune: #FFD700;
+      --bleu-clair: #cce7ff;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: var(--bleu-clair);
+      color: #333;
+    }
+
+    header {
+      background-color: var(--bleu);
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: var(--jaune);
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      padding: 1rem 2rem;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--bleu);
+      transition: background-color 0.3s ease;
+    }
+
+    nav button:hover, nav button.active {
+      background-color: var(--bleu);
+      color: white;
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1, h2 {
+      color: var(--bleu);
+    }
+
+    img {
+      width: 400px;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin-top: 1rem;
+    }
+
+    ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+    }
+
+    /* Pour un petit encadré dans activités */
+    .activity-box {
+      background-color: var(--bleu-clair);
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+    <header>
+        <h1>Alpamare - Parc Aquatique</h1>
+      </header>
+      
+      <nav>
+        <button id="btn-accueil" class="active" onclick="showTab('accueil')">Accueil</button>
+        <button id="btn-activites" onclick="showTab('activites')">Activités</button>
+      </nav>
+      
+      <main>
+        <section id="accueil" class="tab-content">
+          <h2>Bienvenue à Alpamare</h2>
+          <p>Découvrez un monde de plaisir aquatique pour toute la famille ! Toboggans, piscines à vagues, et bien plus vous attendent.</p>
+          <a href="https://www.tohapi.fr/themes/camping-parc-aquatique-32.php?msclkid=38c3908f573d1fe8b0ecf86006e2e505&utm_source=bing&utm_medium=cpc&utm_campaign=NB+-+Generic+-+Holiday+Themes+-+THFR&utm_term=vacances+avec+parc+aquatique&utm_content=NB+-+Generic+-+Holiday+themes+-+Parcs+-+THFR+|+THFR&gclid=38c3908f573d1fe8b0ecf86006e2e505&gclsrc=3p.ds&gad_source=7&gad_campaignid=22166711256">
+            <img src="https://www.fnacspectacles.com/magazine/fileadmin/fr/wave-island.jpg" alt="parc" style="max-width: 100%; height: auto; width: 400px; border-radius: 8px;">
+          </a>
+        </section>
+
+
+  <section id="activites" class="tab-content" style="display:none;">
+    <h2>Nos Activités</h2>
+    <div class="activity-box">
+      <h3>Toboggans géants</h3>
+      <p>Des toboggans pour tous les âges, des sensations fortes aux descentes familiales.</p>
+    </div>
+    <div class="activity-box">
+      <h3>Piscine à vagues</h3>
+      <p>Profitez des vagues artificielles qui recréent l’ambiance de la mer.</p>
+    </div>
+    <div class="activity-box">
+      <h3>Zone enfants</h3>
+      <p>Un espace sécurisé avec jeux d’eau adaptés pour les petits.</p>
+    </div>
+    <div class="activity-box">
+      <h3>Restaurant & détente</h3>
+      <p>Pour reprendre des forces, goûtez à notre cuisine locale ou relaxez-vous dans notre espace lounge.</p>
+    </div>
+    <ul>
+      <li>Rivière calme (lazy river)</li>
+      <li>Jeux d’eau interactifs</li>
+      <li>Sauna et hammam</li>
+      <li>Cours de natation</li>
+      <li>Spectacles aquatiques</li>
+      <li>Jacuzzi extérieur</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+  function showTab(tabName) {
+    // Cacher toutes les sections
+    const tabs = document.querySelectorAll('.tab-content');
+    tabs.forEach(tab => {
+      tab.style.display = 'none';
+    });
+
+    // Enlever la classe active des boutons
+    document.querySelectorAll('nav button').forEach(btn => {
+      btn.classList.remove('active');
+    });
+
+    // Afficher la section demandée
+    document.getElementById(tabName).style.display = 'block';
+
+    // Activer le bouton correspondant
+    document.getElementById('btn-' + tabName).classList.add('active');
+  }
+</script>
+
+</body>
+</html>
